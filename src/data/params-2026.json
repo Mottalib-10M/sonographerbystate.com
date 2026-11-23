@@ -103,6 +103,24 @@
       "label": {
         "en": "NCES, IPEDS charges file IC2023_PY: 2023-24 whole-program tuition of certificate programs"
       }
+    },
+    "arrt_rad_2027": {
+      "url": "https://www.arrt.org/news/article/2026/05/01/updated-radiography-documents-2026",
+      "label": {
+        "en": "ARRT, Updated radiography documents: new content specifications in effect March 1, 2027 (news of May 1, 2026, read November 23, 2026)"
+      }
+    },
+    "arrt_nmt_2027": {
+      "url": "https://www.arrt.org/news/article/2026/04/01/updated-nuclear-medicine-technology-documents-2026",
+      "label": {
+        "en": "ARRT, Updated nuclear medicine technology documents: in effect February 1, 2027 (news of April 1, 2026, read November 23, 2026)"
+      }
+    },
+    "arrt_thr_2027": {
+      "url": "https://www.arrt.org/news/article/2026/04/01/updated-radiation-therapy-documents-2026",
+      "label": {
+        "en": "ARRT, Updated radiation therapy documents: in effect February 1, 2027 (news of April 1, 2026, read November 23, 2026)"
+      }
     }
   }
 }
