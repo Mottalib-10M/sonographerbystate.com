@@ -17,8 +17,8 @@ const med = K.medianTuition(ex.code, 'sono', 'public');
 const rows = [['State license, certificate or permit', String(C.radL)], ['State accreditation or registration', String(C.radA)], ['Training standard, no license', String(C.radS)], ['No state rule', String(C.radN)]];
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: 'How the rules were read', description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'How the rules were read', path }])]} breadcrumbs={[{ label: 'How the rules were read' }]}>
+  <header slot="bandeau" class="mb-4"><h1 class="font-serif text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">How the rad tech license rules were read</h1></header>
   <article class="prose prose-slate max-w-none prose-headings:font-serif">
-    <h1>How the rad tech license rules were read</h1>
     <p><strong>Every rad tech license answer on this site comes from one record per state, built from the state table of the American Society of Radiologic Technologists and checked against the page of the state agency, read on {K.day(K.READ)}. Fees come from the pages of ARRT and Inteleos (the national x-ray board, and the company that runs the ARDMS ultrasound exams), schools from IPEDS, the federal college database.</strong></p>
     <p>{VALUE}</p>
     <h2>1. The state rules</h2>

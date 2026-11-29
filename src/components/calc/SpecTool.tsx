@@ -73,7 +73,8 @@ export default function SpecTool({ kind, arg, methodHref, idPrefix = 't' }: Prop
   const main = spec.inputs.filter((i) => !i.adv), adv = spec.inputs.filter((i) => i.adv);
   return (
     <div className="rounded-xl border border-navy-200 bg-white p-4 sm:p-5">
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+      {/* Une colonne (2026-11-29) : formulaire court puis résultat sur toute la largeur ; à côté, la colonne de 22rem laissait la note en bande étroite au-dessus d'un grand vide. */}
+      <div className="grid gap-5">
         <form className="grid content-start grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2" onSubmit={(e) => e.preventDefault()}>
           {spec.profiles && spec.profiles.length > 0 && (
             <div data-profils className="sm:col-span-2">

@@ -7,7 +7,7 @@ const lang = 'en';
 const code = `<iframe src="${SITE_URL}/embed/license-checker/" title="Rad tech and sonographer license checker by state" width="100%" height="1000" style="border:0;max-width:1100px" loading="lazy"></iframe>`;
 ---
 <PageLayout title="Embed the rad tech and sonographer license checker by state" description="Schools, career centers and libraries can embed the license checker for x-ray technologists and sonographers in all 50 states and DC, in one iframe line." lang={lang} noindex={true} jsonLd={[breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Embed the checker', path: route('widget', lang) }])]} breadcrumbs={[{ label: 'Embed the checker' }]} showAuthor={false}>
-  <header class="mb-6">
+  <header slot="bandeau" class="mb-6">
     <h1 class="font-serif text-3xl font-bold text-navy-900 md:text-4xl">Embed the rad tech and sonographer license checker</h1>
     <p class="mt-3 text-lg text-navy-700">One line of code. When the state rules are read again, the embedded checker follows.</p>
   </header>
