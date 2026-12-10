@@ -1,5 +1,6 @@
 {
  "read": "2026-11-13",
+ "asrtRead": "2026-12-10",
  "asrt": "https://www.asrt.org/main/standards-and-regulations/legislation-regulations-and-advocacy/individual-state-licensure",
  "states": [
   {
@@ -7,11 +8,11 @@
    "name": "Alabama",
    "slug": "alabama-rad-tech-license",
    "agency": "Alabama Department of Public Health, Radiation Control",
-   "page": "http://www.alabamapublichealth.gov/radiation",
+   "page": "https://www.alabamapublichealth.gov/radiation",
    "agencies": [
     {
      "agency": "Radiation Control",
-     "url": "http://www.alabamapublichealth.gov/radiation"
+     "url": "https://www.alabamapublichealth.gov/radiation"
     }
    ],
    "read": "read",
@@ -3240,19 +3241,19 @@
    "code": "PA",
    "name": "Pennsylvania",
    "slug": "pennsylvania-rad-tech-license",
-   "agency": "Pennsylvania Department of Environmental Protection, Radiation Control",
-   "page": "https://www.dep.pa.gov/Business/RadiationProtection/RadiationControl/X-rayMachineProgram/Pages/ContinuingEd.aspx",
+   "agency": "Pennsylvania State Board of Medicine",
+   "page": "https://www.palegis.us/legislation/bills/2025/sb1334",
    "agencies": [
     {
      "agency": "Radiation Control",
-     "url": "https://www.dep.pa.gov/Business/RadiationProtection/RadiationControl/X-rayMachineProgram/Pages/ContinuingEd.aspx"
+     "url": "https://www.palegis.us/legislation/bills/2025/sb1334"
     }
    ],
    "read": "read",
    "mods": {
     "rad": {
-     "lic": "",
-     "std": "Standard",
+     "lic": "License",
+     "std": "",
      "eq": ""
     },
     "ct": {
@@ -3261,13 +3262,13 @@
      "eq": ""
     },
     "mr": {
-     "lic": "",
+     "lic": "License",
      "std": "",
      "eq": ""
     },
     "nm": {
-     "lic": "",
-     "std": "Standard",
+     "lic": "License",
+     "std": "",
      "eq": ""
     },
     "civi": {
@@ -3276,8 +3277,8 @@
      "eq": ""
     },
     "rt": {
-     "lic": "",
-     "std": "Standard",
+     "lic": "License",
+     "std": "",
      "eq": ""
     },
     "sono": {
@@ -3286,13 +3287,13 @@
      "eq": ""
     },
     "limited": {
-     "lic": "",
-     "std": "Standard",
+     "lic": "License",
+     "std": "",
      "eq": ""
     },
     "ra": {
-     "lic": "",
-     "std": "Standard",
+     "lic": "License",
+     "std": "",
      "eq": ""
     },
     "fluoro": {
@@ -3317,9 +3318,17 @@
     }
    },
    "say": [
-    "Pennsylvania’s Department of Environmental Protection asks every owner of a radiation-producing machine to register and renew each year, and lists refresher training for x-ray equipment operators."
+    "Pennsylvania’s Department of Environmental Protection asks every owner of a radiation-producing machine to register and renew each year, and lists refresher training for x-ray equipment operators.",
+    "Act 112 of 2026 (Senate Bill 1334), approved by the Governor on October 22, 2026 and in effect 60 days later, adds section 13.7 to the Medical Practice Act: the State Board of Medicine will license medical imaging professionals, radiation therapists and radiologist assistants, and two years after the section takes effect it becomes unlawful to perform these procedures without that license."
    ],
-   "fees": {}
+   "fees": {},
+   "pending": {
+    "law": "Act 112 of 2026",
+    "required": "late 2028",
+    "fee": "to be set by the State Board of Medicine by regulation",
+    "url": "https://www.palegis.us/legislation/bills/2025/sb1334",
+    "text": "https://www.palegis.us/legislation/bills/text/HTM/2025/0/SB1334/PN2011"
+   }
   },
   {
    "code": "RI",
@@ -3913,11 +3922,11 @@
    "name": "Virginia",
    "slug": "virginia-rad-tech-license",
    "agency": "Virginia Board of Medicine",
-   "page": "http://www.dhp.virginia.gov/Boards/Medicine/AbouttheBoard/RegulatedProfessions/RadiologicTechnology/",
+   "page": "https://www.dhp.virginia.gov/Boards/Medicine/AbouttheBoard/RegulatedProfessions/RadiologicTechnology/",
    "agencies": [
     {
      "agency": "Board of Medicine",
-     "url": "http://www.dhp.virginia.gov/Boards/Medicine/AbouttheBoard/RegulatedProfessions/RadiologicTechnology/"
+     "url": "https://www.dhp.virginia.gov/Boards/Medicine/AbouttheBoard/RegulatedProfessions/RadiologicTechnology/"
     }
    ],
    "read": "read",

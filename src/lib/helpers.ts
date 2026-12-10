@@ -9,11 +9,14 @@ import { PLANNED_IDS } from './planned';
 
 const esc = (s: string | number) => String(s).replace(/&(?!(?:[a-z]+|#\d+);)/g, '&amp;').replace(/</g, '&lt;');
 import D from '../data/states.json';
-type St = { code: string; name: string; agency: string; page: string; read: string };
+type St = { code: string; name: string; agency: string; page: string; read: string; pending?: { law: string; text: string } };
 /** Source registry: params-2026.json, plus each state's official page (st_TX) and form (form_TX). */
 export const SOURCES: Record<string, { url: string; label: string }> = Object.fromEntries([
   ...Object.entries((P as unknown as { sources: Record<string, { url: string; label: { en: string } }> }).sources).map(([k, v]) => [k, { url: v.url, label: v.label.en }]),
-  ...(D as unknown as { states: St[] }).states.map((s) => [`st_${s.code}`, { url: s.page, label: `${s.agency}: official page (${s.read === 'read' ? 'read' : 'not readable by our reader'} on November 13, 2026)` }]),
+  ...(D as unknown as { states: St[] }).states.map((s) => [`st_${s.code}`, s.pending
+    ? { url: s.page, label: `${s.name} General Assembly, Senate Bill 1334: status and history, ${s.pending.law} (read December 10, 2026)` }
+    : { url: s.page, label: `${s.agency}: official page (${s.read === 'read' ? 'read' : 'not readable by our reader'} on November 13, 2026)` }]),
+  ...(D as unknown as { states: St[] }).states.filter((s) => s.pending).map((s) => [`law_${s.code}`, { url: s.pending!.text, label: `${s.name} General Assembly, ${s.pending!.law}: final text of Senate Bill 1334 (printer’s number 2011), new section 13.7 of the Medical Practice Act (read December 10, 2026)` }]),
 ]);
 /** Column name as plain text, for the `data-label` of each cell (phone cards, lib/tableaux.ts). */
 const attr = (s: string) => s.replace(/<[^>]*>/g, '').replace(/&(?!(?:[a-z]+|#\d+);)/g, '&amp;').replace(/"/g, '&quot;').trim();

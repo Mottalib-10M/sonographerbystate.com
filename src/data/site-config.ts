@@ -10,7 +10,8 @@ export const CURRENCY = 'USD';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-11-13';
+/** Date du dernier commit qui touche src/ (scripts/date-maj.mjs, lancé par prebuild ; MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of state-by-state licensing rules and exam cost calculators for sonographers and radiologic technologists"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners reads the licensing pages of the state agencies that regulate medical imaging, the state-by-state table of the American Society of Radiologic Technologists, the fee pages of ARRT and of Inteleos (which runs the ARDMS exams; ARRT and ARDMS are the national x-ray and ultrasound certification boards), and the federal IPEDS college files on sonography and radiography programs. Every rule, fee and program figure links to the page or file it was read on, with the date. Radif Partners is not a licensing board, a credentialing body, a school or an employer, gives no medical information and sells nothing."};

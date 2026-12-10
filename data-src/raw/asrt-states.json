@@ -2819,8 +2819,8 @@
   "name": "Pennsylvania",
   "rows": {
    "Radiography": {
-    "lic": "",
-    "std": "Standard",
+    "lic": "License",
+    "std": "",
     "eq": ""
    },
    "Computed Tomography": {
@@ -2829,13 +2829,13 @@
     "eq": ""
    },
    "Magnetic Resonance": {
-    "lic": "",
+    "lic": "License",
     "std": "",
     "eq": ""
    },
    "Nuclear Medicine": {
-    "lic": "",
-    "std": "Standard",
+    "lic": "License",
+    "std": "",
     "eq": ""
    },
    "CI/VI": {
@@ -2844,8 +2844,8 @@
     "eq": ""
    },
    "Radiation Therapy": {
-    "lic": "",
-    "std": "Standard",
+    "lic": "License",
+    "std": "",
     "eq": ""
    },
    "Sonography": {
@@ -2854,13 +2854,13 @@
     "eq": ""
    },
    "Limited Technologist": {
-    "lic": "",
-    "std": "Standard",
+    "lic": "License",
+    "std": "",
     "eq": ""
    },
    "Radiologist Assistant": {
-    "lic": "",
-    "std": "Standard",
+    "lic": "License",
+    "std": "",
     "eq": ""
    },
    "Fluoroscopy": {

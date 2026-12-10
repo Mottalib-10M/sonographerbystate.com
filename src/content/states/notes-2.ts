@@ -84,7 +84,7 @@ export const NOTES_2: Record<string, StateNote> = {
     ],
   },
   MT: {
-    lead: `Montana licenses radiologic technologists and limited permit holders, and its board page is one of the clearest in the country. A license needs ARRT certification in radiography after a 24-month approved program; the application costs $100; every license expires on February 1. Renewal costs $75 for a technologist and $60 for a limited permit holder, and paying late doubles it.`,
+    lead: `Montana licenses radiologic technologists and limited permit holders, and its board page is one of the clearest in the country. A license needs ARRT certification in radiography after a 24-month approved program; the application costs $100; every license expires on February 1. Renewal costs $75 for a technologist and $60 for a limited permit holder, and paying late doubles it. The same page announces that since July 1, 2025, under HB 227, applicants and licensees of qualifying boards pay an additional $5 fee; it does not say whether this board is one of them, so confirm the exact total with the board (read December 10, 2026).`,
     how: `Apply online to the Montana Board of Radiologic Technologists with your ARRT certification. If you finished school but have not taken the ARRT exam yet, ask for a temporary permit. Renew in the 60 days before February 1.`,
     faqs: [
       { q: `How much is a Montana radiologic technologist license?`, a: `The application costs $100. Every license expires on February 1, and renewal costs $75 for a technologist and $60 for a limited permit holder. A late renewal adds a late fee equal to the renewal fee, so $150 in total for a technologist.` },

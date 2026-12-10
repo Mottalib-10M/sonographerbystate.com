@@ -13,6 +13,8 @@ export interface State {
   code: string; name: string; slug: string; agency: string; page: string;
   agencies: Array<{ agency: string; url: string }>;
   read: 'read' | 'blocked'; mods: Record<string, Mod>; say: string[]; fees: Record<string, number>;
+  /** A license created by law but not required yet (Pennsylvania, Act 112 of 2026). */
+  pending?: { law: string; required: string; fee: string; url: string; text: string };
 }
 export type Cip = 'rad' | 'sono';
 export interface Program {
@@ -23,6 +25,8 @@ export interface Program {
 export const STATES = (D as unknown as { states: State[] }).states;
 export const READ: string = (D as unknown as { read: string }).read;
 export const ASRT_URL: string = (D as unknown as { asrt: string }).asrt;
+/** Date the ASRT state table was last read (the agency pages keep READ). */
+export const ASRT_READ: string = (D as unknown as { asrtRead: string }).asrtRead;
 export const PROGRAMS = (PR as unknown as { programs: Program[] }).programs.filter((p) => STATES.some((s) => s.code === p.st));
 export const ARRT = P.arrt;
 export const ARDMS = P.ardms;
@@ -46,7 +50,10 @@ export function radKind(s: State): RadKind {
 }
 /** The word the state uses (ASRT table), lower case: "license", "certification", "permit"... */
 export const radWord = (s: State) => (s.mods.rad?.lic || s.mods.rad?.std || '').toLowerCase();
+/** Pending license, in words: "not yet: Act 112 of 2026 creates a state license, required from late 2028". */
+export const pendingAnswer = (s: State) => `Not yet: ${s.pending!.law} creates a state license, required from ${s.pending!.required}`;
 export function radAnswer(s: State): string {
+  if (s.pending && s.mods.rad?.lic) return pendingAnswer(s);
   switch (radKind(s)) {
     case 'L': return `Yes, a state ${radWord(s).replace(/^certified$/, 'certification')}`;
     case 'A': return /register/i.test(s.mods.rad.std) ? 'Yes, a state registration' : 'Yes, a state accreditation';
@@ -54,11 +61,11 @@ export function radAnswer(s: State): string {
     default: return 'No state license';
   }
 }
-export const radShort = (s: State) => ({ L: 'Yes', A: 'Yes', S: 'No', N: 'No' })[radKind(s)];
+export const radShort = (s: State) => (s.pending && s.mods.rad?.lic ? 'Not yet' : ({ L: 'Yes', A: 'Yes', S: 'No', N: 'No' })[radKind(s)]);
 export const sonoLicensed = (s: State) => Boolean(s.mods.sono?.lic);
 export const sonoAnswer = (s: State) => (sonoLicensed(s) ? `Yes, a state ${s.mods.sono.lic.toLowerCase().replace(/^certified$/, 'certification')}` : 'No state license');
 export const limitedWord = (s: State) => (s.mods.limited?.lic ? s.mods.limited.lic.toLowerCase().replace(/^certified$/, 'certification') : '');
-export const limitedAnswer = (s: State) => (limitedWord(s) ? `Yes: a limited ${limitedWord(s)}` : 'No limited credential listed');
+export const limitedAnswer = (s: State) => (limitedWord(s) ? (s.pending ? pendingAnswer(s) : `Yes: a limited ${limitedWord(s)}`) : 'No limited credential listed');
 /** Modalities with a state credential, as names. */
 const MOD_NAMES: Record<string, string> = { rad: 'radiography', limited: 'limited x-ray', sono: 'sonography', ct: 'CT', mr: 'MRI', nm: 'nuclear medicine', rt: 'radiation therapy', fluoro: 'fluoroscopy', mammo: 'mammography', bd: 'bone densitometry', ra: 'radiologist assistant', civi: 'cardiac and vascular interventional', fusion: 'fusion imaging' };
 export const modName = (k: string) => MOD_NAMES[k] ?? k;
@@ -77,6 +84,7 @@ export const PHONE: Record<string, string> = { AR: '501-661-2301' };
 /** The state fee, in words, for the result rows: printed amount, or who to ask (nothing invented). */
 export function feeLine(s: State): string {
   if (!radCredential(s) && !sonoLicensed(s)) return 'None: no state license to pay for';
+  if (s.pending) return `None yet: the license fee is ${s.pending.fee}`;
   const f = appFee(s);
   if (f) return `${money(f.amount)} (${f.what}, printed on the agency page)`;
   const ask = PHONE[s.code] ? `call ${s.agency} at ${PHONE[s.code]}` : `ask ${s.agency}`;

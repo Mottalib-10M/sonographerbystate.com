@@ -23,7 +23,7 @@
     "asrt": {
       "url": "https://www.asrt.org/main/standards-and-regulations/legislation-regulations-and-advocacy/individual-state-licensure",
       "label": {
-        "en": "American Society of Radiologic Technologists (ASRT), States That Regulate: licensure by state and modality (read November 13, 2026)"
+        "en": "American Society of Radiologic Technologists (ASRT), States That Regulate: licensure by state and modality (read December 10, 2026)"
       }
     },
     "arrt_fees": {
@@ -89,19 +89,19 @@
     "ipeds_hd": {
       "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2024.zip",
       "label": {
-        "en": "NCES, IPEDS directory file HD2024: name, city, state and control of each institution"
+        "en": "NCES, IPEDS directory file HD2024: name, city, state and control of each institution (downloaded November 13, 2026)"
       }
     },
     "ipeds_ay": {
       "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2023_AY.zip",
       "label": {
-        "en": "NCES, IPEDS charges file IC2023_AY: 2023-24 tuition and per-credit charges"
+        "en": "NCES, IPEDS charges file IC2023_AY: 2023-24 tuition and per-credit charges (downloaded November 13, 2026)"
       }
     },
     "ipeds_py": {
       "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2023_PY.zip",
       "label": {
-        "en": "NCES, IPEDS charges file IC2023_PY: 2023-24 whole-program tuition of certificate programs"
+        "en": "NCES, IPEDS charges file IC2023_PY: 2023-24 whole-program tuition of certificate programs (downloaded November 13, 2026)"
       }
     },
     "arrt_rad_2027": {

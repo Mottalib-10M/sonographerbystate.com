@@ -24,7 +24,7 @@ export default definePage({
 <p>First, an accredited program in diagnostic medical sonography, with supervised scanning in a clinic. Then the ARDMS exams: SPI once, plus one specialty for the credential you want (abdomen or obstetrics and gynecology for RDMS, adult echocardiography for RDCS, vascular technology for RVT). Then, in ${K.C.sono} places, a state license. The ${h.a('ardms-exam-cost', 'ARDMS exam cost calculator')} adds up the fees and retakes.</p>
 <p>The calculator at the top estimates tuition and exam fees for your state and your years of study, from the median ${K.money(medPub ?? 0)} yearly in-state tuition and fees of public sonography schools nationwide (2023-24), or the median of your state when its public schools report one.</p>
 <h2>Where sonographers need a license</h2>
-${h.table(['Jurisdiction', 'Credential', 'Agency'], sonoStates.map((s) => [h.a(s.slug, s.name), s.mods.sono.lic, s.agency]), `The ${sonoStates.length} jurisdictions that license sonography (ASRT table, read ${K.day(K.READ)})`)}
+${h.table(['Jurisdiction', 'Credential', 'Agency'], sonoStates.map((s) => [h.a(s.slug, s.name), s.mods.sono.lic, s.agency]), `The ${sonoStates.length} jurisdictions that license sonography (ASRT table, read ${K.day(E.ASRT_READ)})`)}
 <p>Everywhere else, the state does not license sonographers. See ${h.a('sonographer-license-by-state', 'the sonographer license by state')} for the full list, and ${h.a('ultrasound-tech-vs-radiology-tech', 'sonographer or x-ray technologist')} to compare the two careers.</p>
 ${h.mini('ardms', { t: 'Your ARDMS exam fees', p: ['sp'] })}
 <h2>Sonographer programs and what they cost</h2>

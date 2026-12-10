@@ -13,6 +13,18 @@ describe('états', () => {
   it('échographie licenciée dans DC, NH, NM, ND, OR', () => {
     expect(E.STATES.filter(E.sonoLicensed).map((s) => s.code).sort()).toEqual(['DC', 'ND', 'NH', 'NM', 'OR']);
   });
+  it('table ASRT du 2026-12-10 : 40 juridictions dont 38 licences, 3 standards, 28 opérateurs limités', () => {
+    const c = E.counts();
+    expect([c.radL + c.radA, c.radL, c.radS, c.radN, c.limited]).toEqual([40, 38, 3, 8, 28]);
+  });
+  it('Pennsylvanie : licence votée (Act 112 of 2026) mais pas encore exigée', () => {
+    const pa = E.byCode('PA');
+    expect(E.radKind(pa)).toBe('L');
+    expect(E.radShort(pa)).toBe('Not yet');
+    expect(E.radAnswer(pa)).toMatch(/^Not yet: Act 112 of 2026/);
+    expect(E.feeLine(pa)).toMatch(/^None yet/);
+    expect(E.sonoLicensed(pa)).toBe(false);
+  });
   it('Alabama : aucune règle, Illinois : accréditation', () => {
     expect(E.radKind(E.byCode('AL'))).toBe('N');
     expect(E.radKind(E.byCode('IL'))).toBe('A');

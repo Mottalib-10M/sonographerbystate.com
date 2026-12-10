@@ -2,7 +2,7 @@
 
 Usage (from the site folder): python3 -I data-src/states.py
 
-Inputs, all read on 2026-11-13:
+Inputs, read on 2026-11-13 (the ASRT table read again on 2026-12-10: Pennsylvania moved to "License", see PENDING):
 - data-src/asrt-states.json: the "States That Regulate" table of the American Society of Radiologic
   Technologists (asrt.org, individual-state-licensure page, fetched with curl, HTTP 200), parsed cell by cell:
   for each state and modality, the licensure word (License, Certification, Permit...), the "Standard" and
@@ -29,7 +29,10 @@ READ = {  # status of the agency page on 2026-11-13
 
 # Agency pages replaced where the ASRT link is dead (Mississippi: the ASRT URL answers 404 on 2026-11-13; MSDH serves its
 # licensure forms by profession at this address, rendered by JavaScript, so it stays classed as unread).
-PAGE = {'MS': 'https://msdh.ms.gov/resources/public-health-forms/license-application-forms/by-profession'}
+PAGE = {'MS': 'https://msdh.ms.gov/resources/public-health-forms/license-application-forms/by-profession',
+        # Pennsylvania: the licensing agency is now the State Board of Medicine (Act 112 of 2026); until it publishes its
+        # rules, the official page is the bill on the legislature's site (read 2026-12-10).
+        'PA': 'https://www.palegis.us/legislation/bills/2025/sb1334'}
 
 # Facts printed on the official page of the agency (the first agency URL of the ASRT table, or the URL given here).
 # Fees in dollars as printed. Each entry: list of (key, value) pairs used by the pages, plus 'say': plain sentences.
@@ -75,7 +78,8 @@ FACTS = {
            'fees': {'Late renewal application': 65}},
     'OK': {'say': ['The Oklahoma page the ASRT points to is the Board of Medical Licensure and Supervision, which licenses radiologist assistants, advanced-level technologists, and charges $25 for a written license verification.']},
     'OR': {'say': ['The Oregon Board of Medical Imaging licenses imaging professionals, sonographers included, and issues limited permits; its mission covers everyone performing imaging studies for diagnosis and therapy.']},
-    'PA': {'say': ['Pennsylvania’s Department of Environmental Protection asks every owner of a radiation-producing machine to register and renew each year, and lists refresher training for x-ray equipment operators.']},
+    'PA': {'say': ['Pennsylvania’s Department of Environmental Protection asks every owner of a radiation-producing machine to register and renew each year, and lists refresher training for x-ray equipment operators.',
+                   'Act 112 of 2026 (Senate Bill 1334), approved by the Governor on October 22, 2026 and in effect 60 days later, adds section 13.7 to the Medical Practice Act: the State Board of Medicine will license medical imaging professionals, radiation therapists and radiologist assistants, and two years after the section takes effect it becomes unlawful to perform these procedures without that license.']},
     'SC': {'say': ['South Carolina certifies operators through the Radiation Quality Standards Association (SCRQSA): radiography, nuclear medicine (ARRT or SNMMI), radiation therapy, CT, limited practice radiographers and bone densitometry operators, with ARRT, NMTCB, RCIS, RCES or continuing education verification sent in with the application.']},
     'TX': {'say': ['The Texas Medical Board offers a general medical radiologic technologist certificate and limited and temporary permits, keeps a registry of non-certified radiologic technicians, grants hardship exemptions and runs a limited technologist exam.']},
     'VT': {'say': ['Vermont’s Office of Professional Regulation (Secretary of State) licenses radiologic technologists under its advisor model, with online application and renewal.']},
@@ -100,12 +104,23 @@ AGENCY = {
     'MN': 'Minnesota Department of Health, Radiation Control', 'MO': 'Missouri Department of Health and Senior Services, Radiation Control Program',
     'NE': 'Nebraska Department of Health and Human Services', 'NV': 'Nevada Radiation Control Program', 'NH': 'New Hampshire Board of Medical Imaging and Radiation Therapy',
     'NM': 'New Mexico Medical Imaging and Radiation Therapy Program', 'NY': 'New York Bureau of Environmental Radiation Protection', 'NC': 'North Carolina Radiation Control',
-    'PA': 'Pennsylvania Department of Environmental Protection, Radiation Control', 'RI': 'Rhode Island Department of Health',
+    'PA': 'Pennsylvania State Board of Medicine', 'RI': 'Rhode Island Department of Health',
     'SC': 'South Carolina Radiation Quality Standards Association', 'TN': 'Tennessee Board of Medical Examiners', 'VT': 'Vermont Office of Professional Regulation',
     'VA': 'Virginia Board of Medicine', 'WA': 'Washington State Department of Health', 'WV': 'West Virginia Medical Imaging and Radiation Therapy Technology Board',
     'WI': 'Wisconsin Department of Safety and Professional Services', 'WY': 'Wyoming Board of Radiologic Technologist Examiners',
     'MS': 'Mississippi State Department of Health, Professional Licensure', 'OH': 'Ohio Department of Health, Radiologic Licensure', 'SD': 'South Dakota Department of Health',
 }
+
+# A license created by a law that is not yet required (read on the official page of the legislature, 2026-12-10).
+# The ASRT table already counts it as a license; the pages say when it becomes mandatory instead of a plain "Yes".
+PENDING = {'PA': {'law': 'Act 112 of 2026', 'required': 'late 2028', 'fee': 'to be set by the State Board of Medicine by regulation',
+                  'url': 'https://www.palegis.us/legislation/bills/2025/sb1334',
+                  'text': 'https://www.palegis.us/legislation/bills/text/HTM/2025/0/SB1334/PN2011'}}
+# Agency links of the ASRT table given in http:// that answer in https:// (checked 2026-12-10).
+HTTPS = ('http://www.alabamapublichealth.gov/', 'http://www.dhp.virginia.gov/')
+def secure(u: str) -> str:
+    u = u.strip()
+    return 'https://' + u[7:] if u.startswith(HTTPS) else u
 
 MOD = {'Radiography': 'rad', 'Limited Technologist': 'limited', 'Sonography': 'sono', 'Computed Tomography': 'ct', 'Magnetic Resonance': 'mr',
        'Nuclear Medicine': 'nm', 'Radiation Therapy': 'rt', 'Fluoroscopy': 'fluoro', 'Mammography': 'mammo', 'Bone Densitometry': 'bd',
@@ -126,12 +141,13 @@ for code, v in A.items():
     f = FACTS.get(code, {})
     states.append({
         'code': code, 'name': name, 'slug': slugify(v['name']),
-        'agency': AGENCY.get(code) or (ag[0]['agency'] if ag else ''), 'page': PAGE.get(code) or (ag[0]['url'].strip() if ag else ''),
-        'agencies': [{'agency': a['agency'], 'url': PAGE.get(code) if i == 0 and code in PAGE else a['url'].strip()} for i, a in enumerate(ag)],
+        'agency': AGENCY.get(code) or (ag[0]['agency'] if ag else ''), 'page': PAGE.get(code) or (secure(ag[0]['url']) if ag else ''),
+        'agencies': [{'agency': a['agency'], 'url': PAGE.get(code) if i == 0 and code in PAGE else secure(a['url'])} for i, a in enumerate(ag)],
         'read': READ[code], 'mods': mods,
         'say': f.get('say', []), 'fees': f.get('fees', {}),
+        **({'pending': PENDING[code]} if code in PENDING else {}),
     })
 states.sort(key=lambda s: s['name'])
-out = {'read': '2026-11-13', 'asrt': 'https://www.asrt.org/main/standards-and-regulations/legislation-regulations-and-advocacy/individual-state-licensure', 'states': states}
+out = {'read': '2026-11-13', 'asrtRead': '2026-12-10', 'asrt': 'https://www.asrt.org/main/standards-and-regulations/legislation-regulations-and-advocacy/individual-state-licensure', 'states': states}
 json.dump(out, open(os.path.join(HERE, '..', 'src', 'data', 'states.json'), 'w'), ensure_ascii=False, indent=1)
 print(len(states), 'states;', sum(1 for s in states if s['read'] == 'read'), 'agency pages read;', sum(1 for s in states if s['say']), 'with facts')

@@ -20,7 +20,9 @@ const CIP: Input = { kind: 'choice', id: 'cip', label: 'Career', def: EX.cip, op
 const cipOf = (v: V) => (s(v, 'cip') === 'rad' ? 'rad' : 'sono') as E.Cip;
 const job = (c: E.Cip) => (c === 'sono' ? 'sonography' : 'radiography');
 const ASRT = 'the state table of the American Society of Radiologic Technologists (ASRT, the national association of the profession)';
-const read = (st: E.State) => (st.read === 'read'
+const read = (st: E.State) => (st.pending
+  ? `Rule from ${ASRT}, read on ${longDate(E.ASRT_READ)}, and from ${st.pending.law}, read the same day on the site of the ${st.name} General Assembly. The license fee and the application rules are not published yet.`
+  : st.read === 'read'
   ? `Rule from ${ASRT}, checked against the page of ${st.agency} on ${longDate(E.READ)}.`
   : `Rule from ${ASRT}, read on ${longDate(E.READ)}. The site of ${st.agency} could not be opened by our software, so this answer comes from that table alone: ask the agency before you apply.`);
 const tuition = (x: number | null) => (x === null ? 'No figure reported' : `${E.money(x)} a year`);
@@ -111,7 +113,7 @@ const SPECS: Record<string, (arg?: Arg) => ToolSpec> = {
         ['State fee', E.feeLine(st)],
         ['Limited x-ray operator', E.limitedAnswer(st)],
         ['ARRT exam (American Registry of Radiologic Technologists, first credential)', E.money(E.ARRT.primary)],
-        ['What to do', k === 'L' || k === 'A' ? `Pass the exam the state accepts, then apply to ${st.agency}` : 'No state application: employers ask for ARRT certification'],
+        ['What to do', st.pending ? `Nothing to file yet: ${st.agency} will publish its rules; the license is required from ${st.pending.required}` : k === 'L' || k === 'A' ? `Pass the exam the state accepts, then apply to ${st.agency}` : 'No state application: employers ask for ARRT certification'],
       ],
       note: read(st),
       example: `Example: ${st.name}`, exampleAide: PICK,
@@ -123,8 +125,8 @@ const SPECS: Record<string, (arg?: Arg) => ToolSpec> = {
     const st = E.byCode(s(v, 'st'));
     const w = E.limitedWord(st);
     return {
-      label: `${st.name}: limited x-ray credential`, value: w ? 'Yes' : 'No',
-      sub: w ? `A limited ${w}, issued by ${st.agency}` : 'The ASRT table lists no limited credential here',
+      label: `${st.name}: limited x-ray credential`, value: w ? (st.pending ? 'Not yet' : 'Yes') : 'No',
+      sub: w ? st.pending ? E.pendingAnswer(st) : `A limited ${w}, issued by ${st.agency}` : 'The ASRT table lists no limited credential here',
       rows: [
         ['Limited x-ray operator', E.limitedAnswer(st)],
         ['Full radiographer', E.radAnswer(st)],
@@ -231,9 +233,10 @@ const SPECS: Record<string, (arg?: Arg) => ToolSpec> = {
   move: (arg = {}) => spec([STATE('OH', 'State you work in now', 'st'), STATE('TX', 'State you are moving to', 'to'), CIP], arg, (v) => {
     const a = E.byCode(s(v, 'st')), b = E.byCode(s(v, 'to')), c = cipOf(v);
     const need = c === 'sono' ? E.sonoLicensed(b) : ['L', 'A'].includes(E.radKind(b));
+    const pend = c !== 'sono' && need && b.pending;
     return {
-      label: `Moving from ${a.name} to ${b.name}: new state credential`, value: need ? 'Yes' : 'No',
-      sub: need ? `Apply to ${b.agency}` : `${b.name} issues no ${c === 'sono' ? 'sonography' : 'radiography'} credential: your national credential travels with you`,
+      label: `Moving from ${a.name} to ${b.name}: new state credential`, value: pend ? 'Not yet' : need ? 'Yes' : 'No',
+      sub: pend ? `${E.pendingAnswer(b)}; until then your national credential is enough` : need ? `Apply to ${b.agency}` : `${b.name} issues no ${c === 'sono' ? 'sonography' : 'radiography'} credential: your national credential travels with you`,
       rows: [
         [`${b.name}`, c === 'sono' ? E.sonoAnswer(b) : E.radAnswer(b)],
         [`${a.name}`, c === 'sono' ? E.sonoAnswer(a) : E.radAnswer(a)],
