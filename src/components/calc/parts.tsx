@@ -47,10 +47,21 @@ export function ShareRow({ methodHref, note }: { methodHref?: string; note?: str
   const copy = () => { try { navigator.clipboard?.writeText(lienPartage()); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* no clipboard */ } };
   return (
     <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-navy-600">
-      <button type="button" onClick={copy} className="underline hover:text-navy-900">{copied ? 'Link copied' : 'Copy share link'}</button>
-      <button type="button" onClick={() => window.print()} className="underline hover:text-navy-900">Print</button>
-      {methodHref && <a href={methodHref} className="underline hover:text-navy-900">How this is computed</a>}
+      <button type="button" onClick={copy} className="inline-flex min-h-11 items-center underline hover:text-navy-900">{copied ? 'Link copied' : 'Copy share link'}</button>
+      <button type="button" onClick={() => window.print()} className="inline-flex min-h-11 items-center underline hover:text-navy-900">Print</button>
+      {methodHref && <a href={methodHref} className="inline-flex min-h-11 items-center underline hover:text-navy-900">How this is computed</a>}
       {note && <span>{note}</span>}
     </div>
   );
 }
+
+/** The one success event: sent once per page and per tab session, on the visitor's first change of a field.
+ *  Never at load nor on the example. It carries no parameter: no state, no career, no result. */
+export const done = () => {
+  try {
+    const k = `sbs-ok:${location.pathname}`;
+    if (sessionStorage.getItem(k)) return;
+    sessionStorage.setItem(k, '1');
+    (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.('event', 'calculation_done');
+  } catch { /* storage refused: no event */ }
+};

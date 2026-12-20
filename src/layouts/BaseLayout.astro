@@ -203,7 +203,7 @@ const crumbAside = Astro.slots.has('crumb-aside') ? (await Astro.slots.render('c
         dd.addEventListener('mouseenter', () => { clearTimeout(to); closeAll(); panel?.classList.remove('hidden'); });
         dd.addEventListener('mouseleave', () => { to = setTimeout(() => panel?.classList.add('hidden'), 150); });
         trigger?.addEventListener('click', () => { const h = panel?.classList.contains('hidden'); closeAll(); if (h) panel?.classList.remove('hidden'); }); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+      document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; closeAll(); if (menu && toggle && !menu.classList.contains('hidden')) { menu.classList.add('hidden'); toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); } });
       if (window.matchMedia('(min-width: 768px)').matches) document.getElementById('footer-site')?.setAttribute('open', '');
       document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.nav-dropdown')) closeAll(); });
     </script>
