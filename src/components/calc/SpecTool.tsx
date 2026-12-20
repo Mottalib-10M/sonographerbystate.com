@@ -32,6 +32,8 @@ export function resumeChamps(adv: Input[], v: V): string {
 }
 
 const METIER = 'sbs-metier';
+/** État choisi gardé d'un guide à l'autre (localStorage, jamais l'adresse ni la mesure) ; pas sur une page d'État, qui garde le sien. */
+const ETAT = 'sbs-etat';
 interface Props { kind: string; arg?: string; methodHref?: string; idPrefix?: string }
 
 export default function SpecTool({ kind, arg, methodHref, idPrefix = 't' }: Props) {
@@ -66,6 +68,12 @@ export default function SpecTool({ kind, arg, methodHref, idPrefix = 't' }: Prop
     if (cipIn && prev && prev !== String(defaults.cip) && cipIn.kind === 'choice' && cipIn.options.some((o) => o.value === prev) && ![...readParams(window.location.search).keys()].length) setAutre(prev);
     const page = kind === 'sono' ? 'sono' : kind === 'rad' || kind === 'limited' ? 'rad' : kind !== 'move' && cipIn ? String(defaults.cip) : null;
     if (page) { try { sessionStorage.setItem(METIER, page); } catch { /* stockage refusé */ } }
+    const stIn = spec.inputs.find((i) => i.id === 'st');
+    let etat: string | null = null;
+    try { etat = localStorage.getItem(ETAT); } catch { /* stockage refusé */ }
+    if (stIn?.kind === 'select' && etat && etat !== String(defaults.st) && !(arg && 'st' in JSON.parse(arg)) && stIn.options.some((o) => o.value === etat) && ![...readParams(window.location.search).keys()].length) {
+      setV((o) => fit({ ...o, st: etat! })); setTouched((o) => ({ ...o, st: true }));
+    }
   }, []);
   const out = useMemo(() => spec.run(v), [v, spec]);
   /** A select whose options depend on another field (states priced for the chosen trade) falls back to its first option. */
@@ -74,7 +82,7 @@ export default function SpecTool({ kind, arg, methodHref, idPrefix = 't' }: Prop
     for (const i of spec.inputs) if (i.kind === 'select' && i.dyn) { const opts = i.dyn(next); if (!opts.some((x) => x.value === String(next[i.id]))) next[i.id] = opts[0]?.value ?? ''; }
     return next;
   };
-  const set = (id: string) => (x: number | string) => { if (id === 'cip') { setAutre(null); try { sessionStorage.setItem(METIER, String(x)); } catch { /* stockage refusé */ } } done(); setV((o) => fit({ ...o, [id]: x })); setTouched((o) => (o[id] ? o : { ...o, [id]: true })); };
+  const set = (id: string) => (x: number | string) => { if (id === 'st') { try { localStorage.setItem(ETAT, String(x)); } catch { /* stockage refusé */ } } if (id === 'cip') { setAutre(null); try { sessionStorage.setItem(METIER, String(x)); } catch { /* stockage refusé */ } } done(); setV((o) => fit({ ...o, [id]: x })); setTouched((o) => (o[id] ? o : { ...o, [id]: true })); };
   const field = (i: Input) => {
     const id = `${idPrefix}-${i.id}`;
     const cls = i.wide ? 'sm:col-span-2' : '';

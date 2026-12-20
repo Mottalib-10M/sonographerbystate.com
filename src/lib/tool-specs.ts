@@ -25,6 +25,10 @@ const read = (st: E.State) => (st.pending
   : st.read === 'read'
   ? `Rule from ${ASRT}, checked against the page of ${st.agency} on ${longDate(E.READ)}.`
   : `Rule from ${ASRT}, read on ${longDate(E.READ)}. The site of ${st.agency} could not be opened by our software, so this answer comes from that table alone: ask the agency before you apply.`);
+/** Date de source sur la ligne (décision 2026-12-21) : seulement les dates déjà dans les données, les mêmes que la note. */
+const ruleDate = (st: E.State) => (st.pending ? E.ASRT_READ : E.READ);
+const dated = (x: string, iso: string) => `${x} (read ${longDate(iso)})`;
+const feeDated = (st: E.State) => (E.appFee(st) && !st.pending ? dated(E.feeLine(st), E.READ) : E.feeLine(st));
 const tuition = (x: number | null) => (x === null ? 'No figure reported' : `${E.money(x)} a year`);
 /** The tools below only ask for a state: no figure to change (naive testers 2026-11-14). */
 const PICK = 'pick another state above to see its answer';
@@ -46,12 +50,12 @@ function stateAnswer(v: V): ToolOut {
     label: `${st.name}: state license for an x-ray technologist`, value: E.radShort(st),
     sub: `${E.radAnswer(st)} · sonographer: ${E.sonoAnswer(st).toLowerCase()}`,
     rows: [
-      ['X-ray technologist (radiologic technologist)', E.radAnswer(st)],
-      ['Sonographer (ultrasound)', E.sonoAnswer(st)],
-      ['Limited x-ray operator (a shorter x-ray permit)', E.limitedAnswer(st)],
-      ['Other imaging jobs the state licenses', mods.length ? mods.join(', ') : 'None listed'],
+      ['X-ray technologist (radiologic technologist)', dated(E.radAnswer(st), ruleDate(st))],
+      ['Sonographer (ultrasound)', dated(E.sonoAnswer(st), ruleDate(st))],
+      ['Limited x-ray operator (a shorter x-ray permit)', dated(E.limitedAnswer(st), ruleDate(st))],
+      ['Other imaging jobs the state licenses', dated(mods.length ? mods.join(', ') : 'None listed', ruleDate(st))],
       [E.radCredential(st) || E.sonoLicensed(st) ? 'Agency that issues it' : 'State radiation agency (no technologist license)', st.agency],
-      ['State fee', E.feeLine(st)],
+      ['State fee', feeDated(st)],
       [PROGRAMS_LABEL, `${E.programsOf(st.code, 'rad').length} x-ray (radiography), ${E.programsOf(st.code, 'sono').length} ultrasound (sonography)`],
     ],
     // ARRT and ARDMS spelled out here, once, right above the state page summary (ContentPage seeds them as seen).
@@ -90,9 +94,9 @@ const SPECS: Record<string, (arg?: Arg) => ToolSpec> = {
       label: `${st.name}: state license for a sonographer`, value: lic ? 'Yes' : 'No',
       sub: lic ? `${E.sonoAnswer(st)} from ${st.agency}` : 'Employers usually ask for a national credential instead: ARDMS or ARRT (the two national certification boards)',
       rows: [
-        ['Sonography license', E.sonoAnswer(st)],
+        ['Sonography license', dated(E.sonoAnswer(st), ruleDate(st))],
         ['States and DC that license sonographers', `${E.counts().sono}: ${E.STATES.filter(E.sonoLicensed).map((x) => x.name).join(', ')}`],
-        ['ARDMS exams (the ultrasound physics exam, called SPI, + one specialty)', E.money(E.ardmsCost(1))],
+        ['ARDMS exams (the ultrasound physics exam, called SPI, + one specialty)', dated(E.money(E.ardmsCost(1)), E.FEES_READ)],
         ['Sonography schools in the state (IPEDS, federal data)', String(E.programsOf(st.code, 'sono').length)],
       ],
       note: read(st),
@@ -108,11 +112,11 @@ const SPECS: Record<string, (arg?: Arg) => ToolSpec> = {
       label: `${st.name}: state credential to take x-rays`, value: E.radShort(st),
       sub: E.radAnswer(st),
       rows: [
-        ['What the state issues', E.radAnswer(st)],
+        ['What the state issues', dated(E.radAnswer(st), ruleDate(st))],
         ['Issued by', st.agency],
-        ['State fee', E.feeLine(st)],
+        ['State fee', feeDated(st)],
         ['Limited x-ray operator', E.limitedAnswer(st)],
-        ['ARRT exam (American Registry of Radiologic Technologists, first credential)', E.money(E.ARRT.primary)],
+        ['ARRT exam (American Registry of Radiologic Technologists, first credential)', dated(E.money(E.ARRT.primary), E.FEES_READ)],
         ['What to do', st.pending ? `Nothing to file yet: ${st.agency} will publish its rules; the license is required from ${st.pending.required}` : k === 'L' || k === 'A' ? `Pass the exam the state accepts, then apply to ${st.agency}` : 'No state application: employers ask for ARRT certification'],
       ],
       note: read(st),
@@ -128,8 +132,8 @@ const SPECS: Record<string, (arg?: Arg) => ToolSpec> = {
       label: `${st.name}: limited x-ray credential`, value: w ? (st.pending ? 'Not yet' : 'Yes') : 'No',
       sub: w ? st.pending ? E.pendingAnswer(st) : `A limited ${w}, issued by ${st.agency}` : 'The ASRT table lists no limited credential here',
       rows: [
-        ['Limited x-ray operator', E.limitedAnswer(st)],
-        ['Full radiographer', E.radAnswer(st)],
+        ['Limited x-ray operator', dated(E.limitedAnswer(st), ruleDate(st))],
+        ['Full radiographer', dated(E.radAnswer(st), ruleDate(st))],
         ['States and DC with a limited credential', String(E.counts().limited)],
       ],
       note: read(st),

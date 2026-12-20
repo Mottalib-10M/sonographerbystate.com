@@ -30,6 +30,8 @@ export const ASRT_READ: string = (D as unknown as { asrtRead: string }).asrtRead
 export const PROGRAMS = (PR as unknown as { programs: Program[] }).programs.filter((p) => STATES.some((s) => s.code === p.st));
 export const ARRT = P.arrt;
 export const ARDMS = P.ardms;
+/** Date the ARRT and ARDMS fee pages were read (params-2026.json). */
+export const FEES_READ: string = P.retrieved_at;
 export const byCode = (code: string): State => {
   const s = STATES.find((x) => x.code === code);
   if (!s) throw new Error(`Unknown state ${code}`);
