@@ -9,6 +9,8 @@ export interface ToolOut {
   rows: Array<[string, string, number?]>;
   table?: { caption?: string; headers: string[]; rows: string[][]; align?: Array<'l' | 'r'> };
   note?: string;
+  /** Links shown under the rows: [href, text]. They follow the current choices (destination state, career). */
+  links?: Array<[string, string]>;
   /** What the example case assumes, in plain words ("Example: a $60,000 salary, plan paid by your employer"), shown
    *  while the reader has changed nothing (brief of 2026-11-09, second pass: never a vague "Example"). */
   example?: string;

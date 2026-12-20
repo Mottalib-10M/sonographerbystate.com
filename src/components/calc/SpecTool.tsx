@@ -9,7 +9,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import NumberField from '../ui/NumberField';
 import SelectField from '../ui/SelectField';
-import { Choice, ResultCard, Rows, ShareRow } from './parts';
+import { Choice, ResultCard, Rows, ShareRow, done } from './parts';
 import { readParams, updateURL } from '../../lib/url-state';
 import { getTool } from '../../lib/tool-specs';
 import type { Input, V } from '../../lib/tool-types';
@@ -62,7 +62,7 @@ export default function SpecTool({ kind, arg, methodHref, idPrefix = 't' }: Prop
     for (const i of spec.inputs) if (i.kind === 'select' && i.dyn) { const opts = i.dyn(next); if (!opts.some((x) => x.value === String(next[i.id]))) next[i.id] = opts[0]?.value ?? ''; }
     return next;
   };
-  const set = (id: string) => (x: number | string) => { setV((o) => fit({ ...o, [id]: x })); setTouched((o) => (o[id] ? o : { ...o, [id]: true })); };
+  const set = (id: string) => (x: number | string) => { done(); setV((o) => fit({ ...o, [id]: x })); setTouched((o) => (o[id] ? o : { ...o, [id]: true })); };
   const field = (i: Input) => {
     const id = `${idPrefix}-${i.id}`;
     const cls = i.wide ? 'sm:col-span-2' : '';
@@ -99,6 +99,7 @@ export default function SpecTool({ kind, arg, methodHref, idPrefix = 't' }: Prop
         </form>
         <ResultCard label={out.label} value={out.value} sub={out.sub} mention={<MentionExemple lang="en" touched={touched} texte={out.example} aide={out.exampleAide} />}>
           <Rows rows={out.rows} />
+          {out.links && <p className="mt-3 flex flex-col gap-y-1 text-sm">{out.links.map(([h, t]) => <a key={h} href={h} className="inline-flex min-h-11 items-center font-medium text-accent-700 underline">{t}</a>)}</p>}
           {out.note && <p className="mt-2 text-xs text-navy-600">{out.note}</p>}
           <ShareRow methodHref={methodHref} />
         </ResultCard>

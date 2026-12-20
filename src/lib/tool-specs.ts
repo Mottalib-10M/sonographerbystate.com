@@ -234,9 +234,12 @@ const SPECS: Record<string, (arg?: Arg) => ToolSpec> = {
     const a = E.byCode(s(v, 'st')), b = E.byCode(s(v, 'to')), c = cipOf(v);
     const need = c === 'sono' ? E.sonoLicensed(b) : ['L', 'A'].includes(E.radKind(b));
     const pend = c !== 'sono' && need && b.pending;
+    const who = c === 'sono' ? 'Sonographer' : 'Radiologic technologist';
+    const same = a.code === b.code;
     return {
-      label: `Moving from ${a.name} to ${b.name}: new state credential`, value: pend ? 'Not yet' : need ? 'Yes' : 'No',
-      sub: pend ? `${E.pendingAnswer(b)}; until then your national credential is enough` : need ? `Apply to ${b.agency}` : `${b.name} issues no ${c === 'sono' ? 'sonography' : 'radiography'} credential: your national credential travels with you`,
+      // Career and both states sit right above the verdict: the answer differs between the two careers.
+      label: `${who} · ${a.name} → ${b.name}: new state credential`, value: same ? 'Same state' : pend ? 'Not yet' : need ? 'Yes' : 'No',
+      sub: same ? `You picked ${a.name} twice: choose the state you are moving to` : pend ? `${E.pendingAnswer(b)}; until then your national credential is enough` : need ? `Apply to ${b.agency}` : `${b.name} issues no ${c === 'sono' ? 'sonography' : 'radiography'} credential: your national credential travels with you`,
       rows: [
         [`${b.name}`, c === 'sono' ? E.sonoAnswer(b) : E.radAnswer(b)],
         [`${a.name}`, c === 'sono' ? E.sonoAnswer(a) : E.radAnswer(a)],
@@ -244,6 +247,7 @@ const SPECS: Record<string, (arg?: Arg) => ToolSpec> = {
         ['Agency to contact', b.agency],
       ],
       note: `A state credential does not transfer: each state issues its own. ${read(b)}`,
+      links: [[`/en/${b.slug}/`, `${b.name}: fee, agency and schools`], c === 'sono' ? ['/en/sonographer-license-by-state/', 'Sonographer license in every state'] : ['/en/radiologic-technologist-license-by-state/', 'Rad tech license in every state']],
       example: `Example: ${c === 'sono' ? 'a sonographer' : 'an x-ray technologist'} moving from ${a.name} to ${b.name}`,
     };
   }),

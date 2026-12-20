@@ -10,6 +10,7 @@ import { useMemo, useState } from 'react';
 import NumberField from '../ui/NumberField';
 import SelectField from '../ui/SelectField';
 import { getTool } from '../../lib/tool-specs';
+import { byCode } from '../../lib/engine/imaging';
 import type { V } from '../../lib/tool-types';
 import MentionExemple from './MentionExemple';
 
@@ -47,7 +48,9 @@ export default function MiniSim({ kind, href, arg }: Props) {
           </tbody></table>
         </div>
       </div>
-      {href && <a href={href} className="mt-4 inline-block text-sm font-medium text-accent-700 hover:underline">{a.c ?? 'Open the full calculator'} →</a>}
+      {/* A state block links to the page of the state it shows, never to the first state page of the site (Alabama). */}
+      {kind === 'state' ? <a href={`/en/${byCode(String(v.st)).slug}/`} className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-accent-700 hover:underline">Full page: {byCode(String(v.st)).name} →</a>
+        : href && <a href={href} className="mt-4 inline-block text-sm font-medium text-accent-700 hover:underline">{a.c ?? 'Open the full calculator'} →</a>}
     </div>
   );
 }

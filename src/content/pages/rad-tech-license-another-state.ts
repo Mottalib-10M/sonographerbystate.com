@@ -21,7 +21,7 @@ ${h.mini('state', { t: 'The rules of your new state', p: ['st'] })}
 <h2>Sonographers who move</h2>
 <p>Only ${K.C.sono} jurisdictions license sonography, so a sonographer moving between two other states files nothing. Moving into one of the five means a first application there: see ${h.a('sonographer-license-by-state', 'the sonographer license by state')}. For radiographers, the full list is in ${h.a('radiologic-technologist-license-by-state', 'the rad tech license by state')}.</p>
 `,
-  tool: 'move',
+  tool: 'move', toolArg: { cip: 'rad' },
   related: ['radiologic-technologist-license-by-state', 'sonographer-license-by-state', 'arrt-exam-cost', 'limited-x-ray-license'],
   sources: ['asrt', 'arrt_ongoing', 'ardms_renew', 'st_CT', 'st_VA'],
 });

@@ -47,3 +47,21 @@ describe('écoles', () => {
     for (let i = 1; i < tx.length; i++) expect(tx[i - 1].n).toBeGreaterThanOrEqual(tx[i].n);
   });
 });
+
+describe('moving to another state: the career of the page decides the first answer', () => {
+  it('rad tech page starts on the radiologic technologist, and its answers differ from the sonographer ones', async () => {
+    const { getTool } = await import('../src/lib/tool-specs');
+    const page = (await import('../src/content/pages/rad-tech-license-another-state')).default;
+    const spec = getTool(page.tool, page.toolArg);
+    const def = Object.fromEntries(spec.inputs.map((i) => [i.id, i.def]));
+    expect(def).toMatchObject({ st: 'OH', to: 'TX', cip: 'rad' });
+    const run = (o: Record<string, string>) => spec.run({ ...def, ...o });
+    expect(run({}).label).toBe('Radiologic technologist · Ohio → Texas: new state credential');
+    expect(run({ to: 'CA' })).toMatchObject({ value: 'Yes', sub: 'Apply to California Department of Public Health, Radiologic Health Branch' });
+    expect(run({ to: 'CA', cip: 'sono' })).toMatchObject({ value: 'No', label: 'Sonographer · Ohio → California: new state credential' });
+    expect(run({ to: 'AL' }).value).toBe('No');
+    expect(run({ to: 'CA' }).links![0]).toEqual(['/en/california-rad-tech-license/', 'California: fee, agency and schools']);
+    expect(run({ st: 'CA', to: 'OH' }).links![0][0]).toBe('/en/ohio-rad-tech-license/');
+    expect(run({ to: 'OH' }).value).toBe('Same state');
+  });
+});
