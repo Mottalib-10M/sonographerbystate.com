@@ -31,6 +31,7 @@ export function resumeChamps(adv: Input[], v: V): string {
   return `Already filled in: ${adv.map((i) => `${i.short ?? i.label} ${valeurAffichee(i, v)}`).join(' · ')}`;
 }
 
+const METIER = 'sbs-metier';
 interface Props { kind: string; arg?: string; methodHref?: string; idPrefix?: string }
 
 export default function SpecTool({ kind, arg, methodHref, idPrefix = 't' }: Props) {
@@ -55,6 +56,17 @@ export default function SpecTool({ kind, arg, methodHref, idPrefix = 't' }: Prop
     setV(fit(next));
   }, []);
   useEffect(() => updateURL(v as Record<string, string | number>), [v]);
+  // Métier suivi d'une page à l'autre (sessionStorage, jamais l'adresse) : arrivé d'une page d'échographie sur un outil qui
+  // démarre en radiologie (ou l'inverse), le visiteur voit le changement et peut reprendre son métier d'un clic. Rien de silencieux.
+  const cipIn = spec.inputs.find((i) => i.id === 'cip');
+  const [autre, setAutre] = useState<string | null>(null);
+  useEffect(() => {
+    let prev: string | null = null;
+    try { prev = sessionStorage.getItem(METIER); } catch { /* stockage refusé */ }
+    if (cipIn && prev && prev !== String(defaults.cip) && cipIn.kind === 'choice' && cipIn.options.some((o) => o.value === prev) && ![...readParams(window.location.search).keys()].length) setAutre(prev);
+    const page = kind === 'sono' ? 'sono' : kind === 'rad' || kind === 'limited' ? 'rad' : kind !== 'move' && cipIn ? String(defaults.cip) : null;
+    if (page) { try { sessionStorage.setItem(METIER, page); } catch { /* stockage refusé */ } }
+  }, []);
   const out = useMemo(() => spec.run(v), [v, spec]);
   /** A select whose options depend on another field (states priced for the chosen trade) falls back to its first option. */
   const fit = (o: V): V => {
@@ -62,7 +74,7 @@ export default function SpecTool({ kind, arg, methodHref, idPrefix = 't' }: Prop
     for (const i of spec.inputs) if (i.kind === 'select' && i.dyn) { const opts = i.dyn(next); if (!opts.some((x) => x.value === String(next[i.id]))) next[i.id] = opts[0]?.value ?? ''; }
     return next;
   };
-  const set = (id: string) => (x: number | string) => { done(); setV((o) => fit({ ...o, [id]: x })); setTouched((o) => (o[id] ? o : { ...o, [id]: true })); };
+  const set = (id: string) => (x: number | string) => { if (id === 'cip') { setAutre(null); try { sessionStorage.setItem(METIER, String(x)); } catch { /* stockage refusé */ } } done(); setV((o) => fit({ ...o, [id]: x })); setTouched((o) => (o[id] ? o : { ...o, [id]: true })); };
   const field = (i: Input) => {
     const id = `${idPrefix}-${i.id}`;
     const cls = i.wide ? 'sm:col-span-2' : '';
@@ -75,6 +87,12 @@ export default function SpecTool({ kind, arg, methodHref, idPrefix = 't' }: Prop
     <div className="rounded-xl border border-navy-200 bg-white p-4 sm:p-5">
       {/* Une colonne (2026-11-29) : formulaire court puis résultat sur toute la largeur ; à côté, la colonne de 22rem laissait la note en bande étroite au-dessus d'un grand vide. */}
       <div className="grid gap-5">
+        {autre && cipIn?.kind === 'choice' && (
+          <p data-metier-precedent className="rounded-lg border border-accent-300 bg-accent-50 px-3 py-2 text-sm text-navy-800">
+            You came from a page about the other career. This tool opens on <strong>{cipIn.options.find((o) => o.value === String(v.cip))?.label}</strong>, as the page title says.{' '}
+            <button type="button" onClick={() => set('cip')(autre)} className="min-h-11 font-medium text-accent-700 underline">Check as {cipIn.options.find((o) => o.value === autre)?.label} instead</button>
+          </p>
+        )}
         <form className="grid content-start grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2" onSubmit={(e) => e.preventDefault()}>
           {spec.profiles && spec.profiles.length > 0 && (
             <div data-profils className="sm:col-span-2">
