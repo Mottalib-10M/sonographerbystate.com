@@ -9,6 +9,8 @@
     "postprimarySupportArdms": 450,
     "reinstateOnline": 150,
     "reinstateExam": 225,
+  "imagingAssistantMr": 225,
+  "read": "2026-12-23",
     "renewal": "every year, by the last day of the birth month",
     "ce": "every two years",
     "cqr": "every 10 years for R.T.s certified since January 1, 2011"
@@ -29,7 +31,7 @@
     "arrt_fees": {
       "url": "https://www.arrt.org/pages/earn-arrt-credentials/how-to-apply/application-fees",
       "label": {
-        "en": "ARRT, Application Fees (read November 13, 2026)"
+        "en": "ARRT, Application Fees (read December 23, 2026)"
       }
     },
     "arrt_ongoing": {
